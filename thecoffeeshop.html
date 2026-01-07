@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE COFFEE SHOP</title>
+<style>
+*{
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+}
+.container{
+    max-width: 1200px;
+    margin: auto;
+}
+.logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+}
+.logo a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #800f0f;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    width: 140px;
+    height: 55px;
+    border-radius: 12px;
+    margin-right: 10px;
+}
+.logo a:hover {
+    color: #ffcccb;
+}
+.logo-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-right img {
+    width: 80px;
+    height: auto;
+}
+.logo-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.logo-left a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #800f0f;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;   /* use padding instead of fixed width */
+    border-radius: 12px;
+    min-width: 120px;      /* optional, for consistency */
+}
+.logo-left a:hover {
+    color: #ffcccb;
+}
+header {
+    background-image: url(https://www.nescafe.com/gb/sites/default/files/2023-11/Untitled-5_5.jpg);
+    background-size: cover;
+    background-position: center;
+    color: #fffcfc;
+    padding: 150px 20px;
+    font-weight: 700;
+    font-size: 26px;
+    text-align: left;
+}
+h2 {
+    background-color: #333;
+    color: #f8f8f8;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    padding: 15px;
+}
+
+h3 {
+    background-color: rgb(128, 15, 15);
+    color: #f8f8f8;
+    padding: 15px;
+}
+nav {
+    background-color: #333;
+    padding: 15px;
+}
+nav .container{
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    color: #ffcccb;
+}
+section {
+    text-align: center;
+    padding: 20px;
+}
+.home, .about {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1.6;
+}
+.home p, .about p {
+    flex: 1 1 400px;
+    min-width: 250px;
+}
+.home img, .about img {
+    flex: 1 1 400px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.menu-item {
+    background-color: white;
+    padding: 20px;
+    flex: 1 1 260px;
+    max-width: 300px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.menu-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+.menu-item img {
+    width: 100%;
+    height: auto;
+}
+.cl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+#location, #contact {
+    width: 100%;
+    max-width: 600px;
+}
+#contact p {
+    margin: 20px;
+}
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+#contact h2,#location h2 {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+}
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+.social-icons a img {
+    display: block;
+}
+.social-icons a img:hover {
+    transform: scale(1.25);
+}
+.add-to-cart {
+    background-color: #800f0f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: #ffcccb;
+    color: #800f0f;
+}
+
+#cart-container {
+    position: relative;
+    cursor: pointer;
+}
+
+#cart-container img {
+    width: 40px;
+    height: 40px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .logo-left, .logo-right {
+        justify-content: center;
+    }
+
+    .logo-right {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+}
+@media (max-width: 768px) {
+    .home, .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home p, .about p {
+        text-align: justify;
+    }
+
+    .home img, .about img {
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin-top: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+    <div class="logo-left">
+        <a href="tel:+923362262186">CALL US</a>
+        <a href="mailto:thecoffeeshop@email.com">MAIL US</a>
+        <a href="https://www.google.com/maps?q=Mohammad+Ali+Jinnah+University">📌 LOCATION</a>
+    </div>
+
+    <div class="logo-right">
+        <img src="https://image.similarpng.com/file/similarpng/original-picture/2020/11/Coffee-logo-design-on-transparent-background-PNG.png">
+        <div id="cart-container" onclick="openCart()">
+            <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png">
+            <span id="cart-count">0</span>
+        </div>
+    </div>
+</div>
+
+<header>
+    <h1>THE COFFEE SHOP</h1>
+    <p>Where Every Cup Feels Like Home</p>
+</header>
+
+<nav>
+    <div class="container">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+        <a href="#location">Location</a>
+    </div>
+</nav>
+
+<div class="container">
+<section id="home">
+    <h2>Welcome to The Coffee Shop</h2>
+    <div class="home">
+    <p>
+    Welcome to our coffee corner—where every cup feels like home.
+    Our coffee shop is a welcoming space where rich aromas,
+    carefully brewed coffee, and a relaxed atmosphere come together.
+    We serve high-quality beans, handcrafted drinks, and fresh bites,
+    creating the perfect place to unwind, work, or catch up with friends.
+    Every cup is made with care, because great coffee deserves great moments.</p>
+    <img src="https://colombiancoffee.us/cdn/shop/articles/tips-to-recognize-good-quality-coffee-424970.png?v=1713377616&width=1024">
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <div class="about">
+    <img src="https://thecircleofaroma.in/cdn/shop/files/picture-steaming-cup-coffee-perfect-coffee-lovers-can-be-used-illustrate-concept-cozy-morning-caffeine-addiction-warm-beverage.jpg" width="600px">
+    <p>
+    Welcome to The Coffee Shop, where every cup tells a story.
+    We are passionate about crafting high-quality coffee using the finest beans from around the world.
+    From rich espressos to creamy lattes and refreshing cold brews, each drink is made with care.
+    Our cozy and inviting atmosphere is perfect for relaxing, working, or catching up with friends.
+    Alongside our coffee, we offer freshly baked treats, including brownies, pastries, and snacks.
+    At The Coffee Shop, it’s not just coffee—it’s about creating memorable moments.
+    Step in, unwind, and let us make your day a little sweeter, one cup at a time.
+    </p>
+    </div>
+</section>
+
+<section id="menu">
+    <h2>Our Menu</h2>
+    <h3> HOT COFFEE </h3>
+
+    <div class="menu-container">
+        <div class="menu-item">
+            <img src="https://angelinos.com/cdn/shop/articles/How_Much_Milk_Coffee_in_a_Cappuccino.jpg?v=1701189122" height="150px">
+            <h3>Espresso</h3>
+            <p>A rich, concentrated shot of finely ground coffee with a bold flavor and smooth crema on top.</p>
+            <strong>Rs. 350</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Espresso', 350)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP7PzXpj11ISpb2pI5WjxOaFayqiv2w4qZxA&s" height="150px">
+            <h3>Americano</h3>
+            <p>Espresso diluted with hot water, giving a smooth, full-bodied taste similar to black coffee.</p>
+            <strong>Rs. 400</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Americano', 400)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://recettes.vedrenne.fr/1269-large_default/gingerbread-cappuccino.jpg" height="150px">
+            <h3>Capuccino</h3>
+            <p>A balanced blend of espresso, steamed milk, and thick milk foam for a creamy yet strong flavor.</p>
+            <strong>Rs. 450</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Capuccino', 450)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR8Q_RrELDLpBSuhHF9CEAWgSBo9mRQtSy-g&s" height="150px">
+            <h3>Latte</h3>
+            <p>Espresso mixed with plenty of steamed milk and a light layer of foam, smooth and mildly sweet.</p>
+            <strong>Rs. 500</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Latte', 500)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/flat-white-d8ada0f.jpg" height="150px">
+            <h3>Flat White</h3>
+            <p>Velvety micro-foamed milk poured over espresso, offering a strong coffee taste with a creamy texture.</p>
+            <strong>Rs. 550</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Flat White', 550)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/mocha-001-8301418.jpg" height="150px">
+            <h3>Mocha</h3>
+            <p>A delicious mix of espresso, steamed milk, and chocolate, topped with light foam or whipped cream.</p>
+            <strong>Rs. 600</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Mocha', 600)">Add to Cart</button>
+        </div>
+    </div>
+
+    <h3> COLD COFFEE </h3>
+    <div class="menu-container">
+        <div class="menu-item">
+            <img src="https://www.tasteofhome.com/wp-content/uploads/2019/06/Iced-Skinny-Latte-starbucks-e1639977110286.jpg?fit=700%2C700" height="150px">
+            <h3>Iced Latte</h3>
+            <p>Smooth espresso poured over cold milk and ice for a refreshing, creamy taste.</p>
+            <strong>Rs. 500</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Iced Latte', 500)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://parachutecoffee.com/cdn/shop/articles/iced_cappuccino.jpg?v=1674516360" height="150px">
+            <h3>Iced Cappuccino</h3>
+            <p>Chilled espresso with cold milk and a light layer of foam, bold yet refreshing.</p>
+            <strong>Rs. 570</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Iced Cappuccino', 570)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://bakingmischief.com/wp-content/uploads/2019/05/iced-mocha-image-square.jpg" height="150px">
+            <h3>Iced Mocha</h3>
+            <p>A delicious blend of espresso, cold milk, chocolate, and ice for a rich, sweet flavor.</p>
+            <strong>Rs. 650</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Iced Mocha', 650)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://www.brighteyedbaker.com/wp-content/uploads/2024/03/Iced-Spanish-Latte-Recipe.jpg" height="150px">
+            <h3>Iced Spanish Lattee</h3>
+            <p>Creamy iced coffee made with espresso, milk, ice, & condensed milk, offering a smooth flavor.</p>
+            <strong>Rs. 600</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Iced Spanish Lattee', 600)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2L8tfIC-0Rs5waSjNN-4E1Gk8G6HaXzhWLA&s" height="150px">
+            <h3>Caramel Iced Latte</h3>
+            <p>Espresso combined with cold milk, ice, and caramel syrup for a sweet, smooth taste.</p>
+            <strong>Rs. 600</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Caramel Iced Latte', 600)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaodl1c13KT1XBpKvNH9W8Q8qvgwotMndh_g&s" height="150px">
+            <h3>Vanilla Iced Latte</h3>
+            <p>A refreshing blend of espresso, chilled milk, ice, and vanilla syrup, lightly sweet and creamy.</p>
+            <strong>Rs. 650</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Vanilla Iced Latte', 650)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmNrKDA-19fsuBppM16zzlcAurugOLrAhW8A&s" height="150px">
+            <h3>Hazelnut Iced Latte</h3>
+            <p>Cold brewed coffee mixed with milk, ice, and hazelnut syrup for a nutty, flavorful twist.</p>
+            <strong>Rs. 650</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Hazelnut Iced Latte',650)">Add to Cart</button>
+        </div>
+    </div>
+
+    <h3> COLD FRAPPES </h3>
+    <div class="menu-container">
+        <div class="menu-item">
+            <img src="https://triedandtasty.com/wp-content/uploads/2016/01/mocha-frappuccino-updated-square.jpg" height="150px">
+            <h3>Mocha Frappe</h3>
+            <p>Espresso, chocolate, milk, and ice blended until smooth and creamy, topped with whipped cream.</p>
+            <strong>Rs. 800</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Mocha Frappe', 800)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://balancingmotherhood.com/wp-content/uploads/2022/12/Copycat-Starbucks-Caramel-Frappaccino-thumbnail.png" height="150px">
+            <h3>Caramel Frappe</h3>
+            <p>Chilled coffee, milk, and ice blended with caramel syrup, finished with a caramel drizzle.</p>
+            <strong>Rs. 750</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Caramel Frappe', 750)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://monin.in/cdn/shop/files/1c_1000x.jpg?v=1731669570" height="150px">
+            <h3>Vanilla Frappe</h3>
+            <p>Blended iced coffee with milk, ice, and vanilla syrup, topped with whipped cream for a smooth, sweet taste.</p>
+            <strong>Rs. 850</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Vanilla Frappe', 850)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://thumbs.dreamstime.com/b/hazelnut-mocha-shake-dessert-crushed-hazelnuts-chocolate-sauce-glass-sweet-cold-beverage-drink-milk-delicious-ice-cream-385699927.jpg" height="150px">
+            <h3>Hazelnut Frappe</h3>
+            <p>Blended iced coffee with milk, ice, and hazelnut syrup, topped with whipped cream for a nutty delight.</p>
+            <strong>Rs. 900</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Hazelnut Frappe', 900)">Add to Cart</button>
+        </div>
+    </div>
+
+    <h3> BROWNIES </h3>
+    <div class="menu-container">
+        <div class="menu-item">
+            <img src="https://bakewithshivesh.com/wp-content/uploads/2024/08/960E4D82-3A2F-436E-89AA-26F56A856DFE.jpg" height="150px">
+            <h3>Fudge Brownie</h3>
+            <p>A rich, dense, and moist chocolate brownie with an intense chocolate flavor and a melt-in-your-mouth texture.</p>
+            <strong>Rs. 300</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Fudge Brownie', 300)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://baranbakery.com/wp-content/uploads/2023/06/Crinkle-Top-Brownies-11.jpg" height="150px">
+            <h3>Dairy Milk Brownie</h3>
+            <p>A soft and chocolatey brownie made with creamy Dairy Milk chocolate, giving a smooth, sweet, and indulgent taste.</p>
+            <strong>Rs. 320</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Dairy Milk Brownie', 320)">Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="https://flavorthemoments.com/wp-content/uploads/2021/11/red-velvet-brownies-1.jpg" height="150px">
+            <h3>Red Velvet Brownie</h3>
+            <p>A rich and moist brownie with a vibrant red color, subtle cocoa flavor, and a creamy cream cheese swirl on top for a perfect balance of sweetness.</p>
+            <strong>Rs. 350</strong><br><br>
+            <button class="add-to-cart" onclick="addToCart('Red Velvet Brownie', 350)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+<div class="cl">
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p><b>CALL US: </b><a href="tel:+923362262186">+923362262186</a><br><br>
+    <b>MAIL US: </b><a href="mailto:thecoffeeshop@email.com">thecoffeeshop@email.com</a><br><br>
+    <strong>Follow us:</strong></p>
+    <div class="social-icons">
+        <a href="https://www.instagram.com/"><img src="https://dreamfoundry.org/wp-content/uploads/2018/12/instagram-logo-png-transparent-background.png" width="25px" height="25px"></a>
+        <a href="https://web.facebook.com/"><img src="https://www.freeiconspng.com/uploads/facebook-png-icon-follow-us-facebook-1.png" width="25px" height="25px"></a>
+        <a href="http://www.twitter.com/"><img src="https://images.vexels.com/media/users/3/137419/isolated/svg/b1a3fab214230557053ed1c4bf17b46c.svg" width="25px" height="25px"></a>
+        <a href="https://www.whatsapp.com/"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png" width="25px" height="25px"></a>
+    </div>
+</section>
+<section id="location">
+    <h2>Location</h2>
+    <iframe
+        src="https://www.google.com/maps?q=Mohammad+Ali+Jinnah+University&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+    </iframe>
+</section>
+</div>
+</div>
+<footer>
+    <p>© 2025 The Coffee Shop. All Rights Reserved.</p>
+</footer>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.qty += 1;
+    } else {
+        cart.push({ name: name, price: price, qty: 1 });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart 🛒");
+}
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cart-count").innerText = totalQty;
+}
+updateCartCount();
+document.getElementById("cart-container").onclick = function() {
+    window.location.href = "cart.html";
+};
+</script>
+</body>
+</html>

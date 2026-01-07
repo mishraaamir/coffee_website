@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    padding: 20px;
+}
+.cart-box {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+button {
+    background: #800f0f;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+button:hover {
+    background: #a31515;
+}
+.total {
+    font-weight: bold;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="cart-box">
+    <h2>Your Cart 🛒</h2>
+    <div id="cart-items"></div>
+    <p>Subtotal: Rs. <span id="subtotal">0</span></p>
+    <p>Tax (15%): Rs. <span id="tax">0</span></p>
+    <p>Delivery Charges: Rs. <span id="dc">200</span></p>
+    <p class="total">Grand Total: Rs. <span id="grandTotal">0</span></p>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="checkout()">Checkout</button>
+</div>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let subtotal = 0;
+const TAX_RATE = 0.15;
+const DELIVERY_CHARGES = 200;
+const cartItems = document.getElementById("cart-items");
+if (cart.length === 0) {
+    cartItems.innerHTML = "<p>Your cart is empty 😔</p>";
+}
+cart.forEach((item, index)=>{
+    let qty = item.qty || 1;
+    let itemTotal = item.price * qty;
+    subtotal += itemTotal;
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `
+        <span>
+            ${item.name} <br>
+            Rs. ${item.price} × ${qty} = Rs. ${itemTotal}
+        </span>
+        <button onclick="removeItem(${index})">X</button>`;
+    cartItems.appendChild(div);
+});
+let tax = subtotal * TAX_RATE;
+let grandTotal = subtotal + tax + DELIVERY_CHARGES;
+
+document.getElementById("subtotal").innerText = subtotal.toFixed(0);
+document.getElementById("tax").innerText = tax.toFixed(0);
+document.getElementById("dc").innerText = DELIVERY_CHARGES;
+document.getElementById("grandTotal").innerText = grandTotal.toFixed(0);
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+function clearCart() {
+    localStorage.removeItem("cart");
+    location.reload();
+}
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+    let confirmOrder = confirm(
+        "Subtotal: Rs. " + subtotal +
+        "\nTax (15%): Rs. " + tax.toFixed(0) +
+        "\nDelivery: Rs. " + DELIVERY_CHARGES +
+        "\n------------------" +
+        "\nGrand Total: Rs. " + grandTotal.toFixed(0) +
+        "\n\nDo you want to place the order?"
+    );
+    if (confirmOrder) {
+        alert("✅ Order placed successfully!\nThank you for ordering ☕");
+        localStorage.removeItem("cart");
+        location.reload();
+    }
+}
+</script>
+</body>
+</html>
